@@ -8,7 +8,7 @@
 html{scroll-behavior:smooth}
 body{background:#030c15;color:#f4fbff;font:15px/1.8 "Microsoft JhengHei",sans-serif;text-align:center}
 #hero{overflow:auto;scrollbar-width:none}
-#hero > div{width:max(100%,850px);aspect-ratio:1677/941;background:linear-gradient(transparent calc(100% - 35px),#030c15),url("./hero.png") center/100% 100%}
+#hero > div{width:100%;aspect-ratio:1677/941;background:linear-gradient(transparent calc(100% - 35px),#030c15),url("./hero.png") center/100% 100%}
 .hint{padding:15px;font-size:12px;letter-spacing:2px;color:#a0b8c9}
 .intro{padding:46px 20px 65px;background:radial-gradient(ellipse at top,#14a5c421,transparent 75%)}
 h1,h2{letter-spacing:2px;line-height:1.45;font-weight:600;text-wrap:balance;margin-bottom:16px}
@@ -73,7 +73,7 @@ dialog::backdrop{background:#020d19ba;backdrop-filter:blur(6px)}
 dialog h2{font-size:22px}
 dialog button[aria-pressed=true]{background:#97faff;color:#032134}
 dialog p{padding:8px;font-size:15px}
-@media(max-width:767px){#hero .stage{width:min(1100px,305vw)}#controls input::-webkit-slider-thumb{width:24px;height:24px}}
+@media(max-width:767px){#controls input::-webkit-slider-thumb{width:24px;height:24px}}
 </style>
 <style>.stage .tile{position:absolute;left:34.6%;top:21.5%;width:30.8%;height:67%;background:#0c2335;border:1px solid #acf6ff;box-shadow:0 0 1cqw #43dfffaa,inset 0 0 2cqw #1cc7ff55;border-radius:2.8cqw;overflow:hidden;transition:transform .82s cubic-bezier(.22,.65,.23,1),filter .75s,z-index .82s}
 .stage .tile[data-pos="0"]{border:2px solid white;box-shadow:0 0 1.5cqw cyan,inset 0 0 1cqw cyan}
@@ -88,7 +88,7 @@ dialog p{padding:8px;font-size:15px}
 .stage .tile #room{left:4%;width:92%;top:2%;height:10%}
 .stage .tile #controls{left:0;width:100%;top:64%;height:36%}
 .stage:before{content:"";position:absolute;inset:20% 5% 10%;background:#051827;filter:blur(12px);mask-image:radial-gradient(ellipse 71% 74%,black 72%,transparent)}
-@media(max-width:767px){#hero .stage{width:245vw}.stage .tile #controls{padding-top:.6cqw}.stage #controls button{height:3.4cqw}.stage #room{font-size:1.5cqw}}
+@media(max-width:767px){.stage .tile #controls{padding-top:.6cqw}.stage #controls button{height:3.4cqw}.stage #room{font-size:1.5cqw}}
 @media(prefers-reduced-motion:reduce){.stage .tile{transition:none}}
 </style><style>
 main{position:relative}
@@ -104,11 +104,48 @@ main{position:relative}
 main:before{content:"點選平面圖切換房間";position:absolute;top:9vw;right:6%;font-size:clamp(12px,3.6vw,17px);color:#a6faff;z-index:2}
 }
 </style>
-</head><body id="top">
+<style>
+#hero{overflow:clip;width:100%}
+#hero .stage{width:100%}
+.mobile-menu,.hint{display:none}
+.grid,article{min-width:0}
+@media(max-width:959px){
+main:before{display:none}
+#plan{top:14px;left:4%;width:min(42%,180px);border-radius:15px}
+#plan output{font-size:7cqw}
+.mobile-menu{display:grid;position:absolute;top:14px;right:4%;width:46%;height:min(24vw,104px);grid-template-columns:1fr 1fr;gap:5px;z-index:12}
+.mobile-menu button{border:1px solid #397486;border-radius:13px;background:#10283b;font-size:clamp(13px,3.6vw,16px);padding:0}
+#hero{padding:0;background:radial-gradient(ellipse at center,#16455f,#041522 75%)}
+#hero .stage{aspect-ratio:auto;height:calc(min(24vw,104px) + 480px);background:none}
+.stage:before,.stage > button{display:none}
+.stage .tile{width:min(76%,360px);left:50%;margin-left:max(-38%,-180px);top:calc(min(24vw,104px) + 34px);height:428px;border-radius:25px}
+.stage .tile .photo{height:68%;border-radius:0}
+.stage .tile #flip{height:64%;border-radius:0}
+#flip i{inset:19% 0 0}
+#flip em{bottom:6%;font-size:13px}
+.stage .tile #room{font:16px/42px Arial,sans-serif;padding-left:10px;border-radius:20px}
+.stage .tile #room button{width:44px;font-size:16px}
+.stage .tile #controls{font-size:16px;padding:9px 16px;border-radius:20px}
+#controls input{height:12px;margin:13px 0}
+#controls input::-webkit-slider-thumb{width:23px;height:23px}
+#controls small{font-size:14px;margin-bottom:5px}
+.stage .tile #controls button{min-width:44px;height:44px;border-radius:24px}
+.tile strong{font-size:18px}
+.tile nav{display:none}
+.stage .tile:not([data-pos="0"]) .photo{height:100%}
+.demo{display:grid;grid-template-columns:repeat(6,1fr);max-width:540px;margin:auto;gap:7px;padding:8px 12px 16px;background:none}
+.demo button{grid-column:span 2;margin:0;min-height:44px;padding:5px 0!important}
+.demo button:nth-of-type(n+4){grid-column:span 3}
+.demo span{grid-column:1/-1;font-size:12px;color:#a0b8c9}
+.intro{padding:36px 18px 55px}
+h1{font-size:clamp(23px,7.4vw,42px);letter-spacing:1px}
+}
+</style>
+<style>@media(min-width:960px){.demo span{display:block;color:#9beef7;text-shadow:none}}</style></head><body id="top">
 <main>
-<div id="hero" tabindex="0"><div class="stage" role="group" aria-label="Home Assistant 智慧居家控制面板"></div></div>
-<div class="hint"><span>←</span>　左右滑動探索空間　<span>→</span></div>
-<div class="demo">互動示範 · 未連接設備<br /><button id="prev">‹ 上一間</button><button id="pick">客廳 ▾</button><button id="next">下一間 ›</button><button id="more">設備與設定</button></div>
+<div id="hero"><div class="stage" role="group" aria-label="Home Assistant 智慧居家控制面板"></div></div>
+<nav class="mobile-menu" aria-label="智慧家庭選單"><button>總覽</button><button>房間</button><button>設備</button><button>用電</button></nav>
+<div class="demo"><span>互動示範 · 未連接設備</span><button id="prev">‹ 上一間</button><button id="pick">客廳 ▾</button><button id="next">下一間 ›</button><button id="more">設備與設定</button></div>
 <dialog><h2></h2><div id="list"></div><form method="dialog"><button>完成</button></form></dialog>
 <script>
 //<![CDATA[
@@ -158,11 +195,14 @@ const tiles=names.map((name,i)=>{
  return el
 })
 function layout(){
+ const compact=matchMedia('(max-width:959px)').matches
+ const travel=Math.max(0,(stage.clientWidth/tiles[0].offsetWidth-1)*50)
+
  updatePlan()
  tiles.forEach((el,i)=>{
  const p=(i-current+7)%5-2,k=Math.abs(p)
  el.dataset.pos=p
- el.style.transform='perspective(90cqw) translateX('+([0,71,106][k]*Math.sign(p))+'%) rotateY('+(Math.sign(p)*[0,-26,-35][k])+'deg) scale('+[1,.86,.75][k]+')'
+ el.style.transform='perspective('+ (compact?'1000px':'90cqw') +') translateX('+((compact?[0,travel*.89,travel*1.28]:[0,71,106])[k]*Math.sign(p))+'%) rotateY('+(Math.sign(p)*[0,-26,-35][k])+'deg) scale('+[1,.86,.75][k]+')'
  el.style.zIndex=[10,6,1][k]
  el.style.filter='brightness('+[1,.91,.79][k]+')'
  const b=el.firstChild
@@ -176,7 +216,7 @@ function layout(){
 function select(i,auto=false){
  if(!auto)stop()
  current=(i+5)%5
- dialog.close();render();centerHero()
+ dialog.close();render()
 }
 roomBar.firstChild.onclick=spin
 controller.addEventListener('pointerdown',()=>{stop();layout()})
@@ -307,10 +347,8 @@ render()
 <script>
 //<![CDATA[
 document.querySelector('time').textContent=new Date().getFullYear()
-var panel=document.querySelector('#hero')
-function centerHero(){panel.scrollLeft=(panel.scrollWidth-panel.clientWidth)/2}
-centerHero()
-new ResizeObserver(centerHero).observe(panel)
+new ResizeObserver(layout).observe(stage)
+document.querySelectorAll('.mobile-menu button').forEach((b,i)=>b.onclick=[()=>menu('全屋總覽'),pick,more,()=>menu('用電概況')][i])
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
 if(!isIntersecting)return
