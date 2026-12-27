@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-Hant" xml:lang="zh-Hant"><head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Home Assistant｜讓家更懂你的生活</title>
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:#030c15;color:#f4fbff;font:15px/1.8 "Microsoft JhengHei",sans-serif;text-align:center}
+#hero{overflow:auto;scrollbar-width:none}
+#hero > div{width:max(100%,850px);aspect-ratio:1677/941;background:linear-gradient(transparent calc(100% - 35px),#030c15),url("./hero.png") center/100% 100%}
+.hint{padding:15px;font-size:12px;letter-spacing:2px;color:#a0b8c9}
+.intro{padding:46px 20px 65px;background:radial-gradient(ellipse at top,#14a5c421,transparent 75%)}
+h1,h2{letter-spacing:2px;line-height:1.45;font-weight:600;text-wrap:balance;margin-bottom:16px}
+h1{font-size:clamp(30px,7.5vw,56px)}
+span,small,b{color:#43f5ff;text-shadow:0 0 25px #43f5ff66}
+p{color:#a0b8c9;max-width:620px;margin:auto;letter-spacing:.6px;text-wrap:pretty}
+a{display:inline-block;margin-top:30px;color:#efffff;text-decoration:none;letter-spacing:1.5px;padding:13px 30px;border:1px solid #77f0ffbf;border-radius:99px;background:linear-gradient(135deg,#28b9d652,#0c3a5580);box-shadow:inset 0 1px 15px #5ce3ff26,0 0 24px #22dcff20;transition:.3s;font-size:15px}
+a:hover,article:hover{transform:translateY(-5px);box-shadow:0 0 30px #21dcff33;border-color:#43f5ff}
+#audience{padding:85px 20px 95px;position:relative;background:radial-gradient(ellipse at left,#008fcb21,transparent 50%),linear-gradient(#030c15,#081b2a 55%,#05121e)}
+#audience:before{content:"";position:absolute;top:0;left:10%;width:80%;height:1px;background:linear-gradient(90deg,transparent,#61e7ffa6,transparent)}
+small{display:block;letter-spacing:3px;font-size:11px;margin-bottom:20px}
+h2{font-size:clamp(29px,6vw,48px)}
+h2 span{color:#b5faff}
+.grid{max-width:1200px;margin:45px auto 0;display:grid;gap:22px;text-align:left}
+article{display:flex;flex-direction:column;padding:30px 26px;border:1px solid #87dcff3b;border-radius:28px;background:radial-gradient(circle at top right,#33deff19,transparent 30%),linear-gradient(145deg,#2b587352,#081b2ba6),#102b3d8c;box-shadow:inset 0 1px 1px #d3f7ff21,0 18px 45px #0003;transition:.4s}
+header{display:flex;justify-content:space-between;align-items:center;font:italic 37px Georgia;color:#ace0f552;margin-bottom:28px}
+svg{padding:15px;width:66px;height:66px;stroke:#43f5ff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;fill:none;border:1px solid #6de9ff66;border-radius:20px;background:linear-gradient(145deg,#269ab94d,#0c293c99);filter:drop-shadow(0 0 5px #43f5ff44)}
+b{font:500 13px/1.8 sans-serif;letter-spacing:2px}
+h3{font-size:23px;line-height:1.55;margin:12px 0 18px}
+article p{flex:1;margin:0 0 28px;color:#b2c8d7;line-height:1.95}
+aside{border-top:1px solid #9eddff24;padding-top:20px;color:#d1edf7;font-size:14px}
+aside:before{content:"";display:inline-block;margin-right:12px;width:8px;height:8px;background:#43f5ff;border-radius:50%;box-shadow:0 0 12px #43f5ff}
+.end{padding:78px 20px;background:radial-gradient(ellipse at bottom,#10a6ca2e,transparent 70%),#05121e}
+.end svg{border-radius:50%;margin-bottom:20px}
+.end h2{font-size:clamp(26px,5vw,40px)}
+footer{padding:26px;color:#829cae;font-size:12px;letter-spacing:1px}
+@media(min-width:768px){
+#hero > div{width:100%}.hint{display:none}.intro{padding:75px 30px 100px}
+p{font-size:17px}#audience{padding:110px 40px}.grid{grid-template-columns:repeat(2,1fr);gap:26px;margin-top:60px}
+article{padding:36px 30px}article p{font-size:16px}.end{padding:120px 30px}}
+@media(min-width:768px) and (max-width:1023px){article:last-child{grid-column:1/-1;width:calc(50% - 13px);justify-self:center}}
+@media(min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}article{min-height:410px}#audience{padding:130px 40px 145px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none}}
+</style>
+<style>
+#hero .stage{position:relative;container-type:inline-size}
+button,input{cursor:pointer;font:inherit;color:inherit}
+.stage button{position:absolute;border:0;background:transparent;border-radius:2cqw;padding:0}
+.stage button:hover,.stage button:focus-visible,.stage button[aria-pressed=true]{box-shadow:0 0 1cqw #43f5ff,inset 0 0 1cqw #43f5ff88;outline:1px solid cyan}
+.stage section{position:absolute;left:34.75%;width:30.3%;color:white;font:1.36cqw Arial,sans-serif}
+.stage #flip{left:34.75%;width:30.3%;top:30%;height:34.8%;border-radius:0;background:#071d2b;perspective:65cqw;overflow:hidden;touch-action:manipulation}
+#flip i{position:absolute;inset:0;background-repeat:no-repeat;backface-visibility:hidden;pointer-events:none}
+#flip em{position:absolute;right:4%;bottom:14%;background:#031928cf;border:1px solid #b5faff99;color:white;font:normal max(11px,1cqw) sans-serif;padding:.35em .85em;border-radius:30px;pointer-events:none}
+#room output{display:block;width:85%;cursor:pointer}
+#room{top:24.3%;height:5.7%;background:#172d3eee;border-radius:2cqw;line-height:3.2cqw;left:36.5%;width:26.6%;text-align:left;padding-left:1.3cqw}
+#room button{right:0;top:0;width:14%;height:100%}
+#controls{top:64.8%;height:23.5%;background:linear-gradient(145deg,#20394c,#081d2d 60%,#143246);border-radius:2.3cqw;padding:1.2cqw 2cqw;box-shadow:inset 0 0 1.5cqw #34dffc55}
+#controls label,#controls footer{display:flex;align-items:center;justify-content:space-between}
+#controls footer{background:none;padding:0;color:white;border:0;font:inherit;letter-spacing:0}
+#controls button{position:static;background:#ffffff14;border:1px solid #90dbff55;min-width:3cqw;height:3cqw}
+#controls button[aria-pressed=true]{background:#afeafa;color:#082036}
+#controls input{display:block;width:100%;margin:.65cqw 0 1cqw;height:1.4cqw;appearance:none;border-radius:2cqw}
+#controls input::-webkit-slider-thumb{appearance:none;width:1.8cqw;height:1.8cqw;background:#69ffff;border:1px solid white;border-radius:50%;box-shadow:0 0 1cqw cyan}
+#controls #ac{width:42%}
+#controls small{font:1.1cqw Arial;letter-spacing:0;margin-bottom:.35cqw;text-align:left}
+.stage .dot{background:#607d91;border:solid .48cqw #10293b}
+.stage .dot[aria-pressed=true]{background:cyan;outline:none;box-shadow:0 0 .8cqw cyan}
+.demo button{padding:8px 9px!important}.demo{padding:12px 6px;background:#081e30;color:#9beef7;font-size:14px}
+.demo button,dialog button{background:#12354a;border:1px solid #467185;padding:8px 13px;border-radius:24px;margin:4px}
+dialog{margin:auto;width:min(94%,460px);background:#0c2233;color:white;border:1px solid #54ddea;border-radius:24px;padding:24px}
+dialog::backdrop{background:#020d19ba;backdrop-filter:blur(6px)}
+dialog h2{font-size:22px}
+dialog button[aria-pressed=true]{background:#97faff;color:#032134}
+dialog p{padding:8px;font-size:15px}
+@media(max-width:767px){#hero .stage{width:min(1100px,305vw)}#controls input::-webkit-slider-thumb{width:24px;height:24px}}
+</style>
+<style>.stage .tile{position:absolute;left:34.6%;top:21.5%;width:30.8%;height:67%;background:#0c2335;border:1px solid #acf6ff;box-shadow:0 0 1cqw #43dfffaa,inset 0 0 2cqw #1cc7ff55;border-radius:2.8cqw;overflow:hidden;transition:transform .82s cubic-bezier(.22,.65,.23,1),filter .75s,z-index .82s}
+.stage .tile[data-pos="0"]{border:2px solid white;box-shadow:0 0 1.5cqw cyan,inset 0 0 1cqw cyan}
+.stage .tile .photo{position:absolute;inset:0 0 28%;width:100%;overflow:hidden;border-radius:0}
+.tile i{position:absolute;inset:0;background-repeat:no-repeat}
+.tile strong{position:absolute;left:5%;right:5%;top:85%;font:2cqw Arial;color:white;text-shadow:0 1px 6px black}
+.tile nav{position:absolute;bottom:0;width:100%;height:28%;display:flex;justify-content:center;align-items:center;gap:1cqw}
+.tile nav button{position:static;width:7cqw;height:6cqw;font-size:1.6cqw;border:1px solid #4783a1;background:#193449}
+.tile[data-pos="0"] nav,.tile[data-pos="0"] strong{display:none}
+.tile[data-pos="0"] i{top:17%}
+.stage .tile #flip{inset:0;width:100%;height:72%;background:#10293b}#flip i{inset:17% 0 10%}
+.stage .tile #room{left:4%;width:92%;top:2%;height:10%}
+.stage .tile #controls{left:0;width:100%;top:64%;height:36%}
+.stage:before{content:"";position:absolute;inset:20% 5% 10%;background:#051827;filter:blur(12px);mask-image:radial-gradient(ellipse 71% 74%,black 72%,transparent)}
+@media(max-width:767px){#hero .stage{width:245vw}.stage .tile #controls{padding-top:.6cqw}.stage #controls button{height:3.4cqw}.stage #room{font-size:1.5cqw}}
+@media(prefers-reduced-motion:reduce){.stage .tile{transition:none}}
+</style><style>
+main{position:relative}
+#plan{position:absolute;z-index:15;top:3.34vw;left:1.79%;width:17.42%;aspect-ratio:292/168;border-radius:1.55vw;background:#092335 url("./hero.png") 2.166% 7.245%/574.315% 560.12% no-repeat;background-blend-mode:luminosity;box-shadow:0 0 0 1px #8deaff,0 0 16px #00cdff55;overflow:hidden;container-type:inline-size}
+#plan button{position:absolute;top:21%;height:65%;border:none;padding:0;background:#00132633;transition:background .32s,box-shadow .32s}
+#plan button:hover{background:#4cffff40}
+#plan button[aria-pressed=true]{background:#00ebff55;box-shadow:inset 0 0 0 1px #8bffff,inset 0 0 5cqw #00efffcc,0 0 4cqw #00eeff80}
+#plan output{position:absolute;top:0;left:0;width:100%;font:600 5.8cqw/10cqw sans-serif;color:#9fffff;letter-spacing:.2em;text-shadow:0 0 6px cyan}
+@media(max-width:767px){
+#plan{width:clamp(133px,38vw,182px);top:5px;left:6px;border-radius:13px}
+#hero{padding-top:clamp(86px,25vw,113px);background:linear-gradient(110deg,#0d3148,#030c15)}
+#plan output{font-size:7cqw}
+main:before{content:"點選平面圖切換房間";position:absolute;top:9vw;right:6%;font-size:clamp(12px,3.6vw,17px);color:#a6faff;z-index:2}
+}
+</style>
+</head><body id="top">
+<main>
+<div id="hero" tabindex="0"><div class="stage" role="group" aria-label="Home Assistant 智慧居家控制面板"></div></div>
+<div class="hint"><span>←</span>　左右滑動探索空間　<span>→</span></div>
+<div class="demo">互動示範 · 未連接設備<br /><button id="prev">‹ 上一間</button><button id="pick">客廳 ▾</button><button id="next">下一間 ›</button><button id="more">設備與設定</button></div>
+<dialog><h2></h2><div id="list"></div><form method="dialog"><button>完成</button></form></dialog>
+<script>
+//<![CDATA[
+const $=s=>document.querySelector(s),stage=$('.stage'),dialog=$('dialog')
+const names=['露台','廚房','客廳','臥室','書房'], english=['Patio','Kitchen','Living Room','Bedroom','Office']
+const devices=[['燈光','灑水','風扇'],['燈光','熱水壺','冰箱節能'],['燈光','空調'],['燈光','百葉窗','風扇'],['燈光','螢幕','Wi-Fi']]
+let current=2,states
+function reset(){states=names.map(()=>({light:65,temp:22,on:[true,false,false],ac:true}))}
+reset()
+stage.innerHTML='<button id="flip"><i id="scene"></i><em>↻ 點擊換房間</em></button><section id="room"><output></output><button aria-label="房間設備">•••</button></section><section id="controls"><label>Lighting · 燈光 <output id="percent"></output></label><input aria-label="亮度" type="range" min="0" max="100" /><small>Climate · 空調</small><footer><button aria-label="降溫">−</button><button id="ac" aria-label="切換空調"></button><button aria-label="升溫">＋</button></footer></section>'
+function hit(x,y,w,h,title,fn){
+ const b=document.createElement('button')
+ b.style.cssText='left:'+x/16.77+'%;top:'+y/9.41+'%;width:'+w/16.77+'%;height:'+h/9.41+'%'
+ b.ariaLabel=b.title=title;b.onclick=fn;stage.append(b);return b
+}
+const dots=[],icons=[]
+const bounds=[[146,192],[340,240],[583,510],[1094,242],[1339,192]]
+const roomBar=$('#room'),controller=$('#controls')
+$('#flip').remove()
+let timer=null
+const play=document.createElement('button')
+$('.demo').append(play)
+function stop(){clearInterval(timer);timer=null;play.textContent='▶ 自動輪轉'}
+function spin(){
+ if(timer){stop();render();return}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){select(current+1);return}
+ play.textContent='Ⅱ 暫停輪轉'
+ timer=setInterval(()=>select(current+1,true),3200)
+ select(current+1,true)
+}
+play.onclick=spin
+stop()
+const tiles=names.map((name,i)=>{
+ const el=document.createElement('div')
+ el.className='tile'
+ el.innerHTML='<button class="photo"><i></i><strong>'+english[i]+' · '+name+'</strong><em></em></button><nav></nav>'
+ const btn=el.firstChild
+ btn.onclick=()=>i===current?spin():select(i)
+ const [x,w]=bounds[i],h=i===2?327:270
+ Object.assign(btn.firstChild.style,{backgroundImage:'url(hero.png)',backgroundSize:167700/w+'% '+94100/h+'%',backgroundPosition:x/(1677-w)*100+'% '+(i===2?282:310)/(941-h)*100+'%'})
+ devices[i].forEach((d,j)=>{
+ const b=document.createElement('button');b.textContent=d;b.ariaLabel=name+d
+ b.onclick=()=>{stop();toggle(i,j)}
+ el.lastChild.append(b);icons.push([b,i,j])
+ })
+ stage.append(el)
+ return el
+})
+function layout(){
+ updatePlan()
+ tiles.forEach((el,i)=>{
+ const p=(i-current+7)%5-2,k=Math.abs(p)
+ el.dataset.pos=p
+ el.style.transform='perspective(90cqw) translateX('+([0,71,106][k]*Math.sign(p))+'%) rotateY('+(Math.sign(p)*[0,-26,-35][k])+'deg) scale('+[1,.86,.75][k]+')'
+ el.style.zIndex=[10,6,1][k]
+ el.style.filter='brightness('+[1,.91,.79][k]+')'
+ const b=el.firstChild
+ b.id=p?'':'flip'
+ b.firstChild.style.filter='brightness('+(.22+states[i].light*.012)+')'
+ b.lastChild.textContent=p?'':timer?'Ⅱ 點擊暫停':'↻ 點擊輪轉'
+ b.ariaLabel=names[i]+(p?'切換至此房間':b.lastChild.textContent)
+ })
+ if(controller.parentNode!==tiles[current])tiles[current].append(roomBar,controller)
+}
+function select(i,auto=false){
+ if(!auto)stop()
+ current=(i+5)%5
+ dialog.close();render();centerHero()
+}
+roomBar.firstChild.onclick=spin
+controller.addEventListener('pointerdown',()=>{stop();layout()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();layout()}})
+
+function toggle(i,j){
+ const s=states[i]
+ if(!j)s.light=s.light?0:65
+ else if(i===2)s.ac=!s.ac
+ else s.on[j]=!s.on[j]
+ render()
+}
+function active(i,j){return !j?states[i].light>0:i===2?states[i].ac:states[i].on[j]}
+function menu(type){stop();layout()
+ const list=$('#list');list.replaceChildren()
+ $('dialog h2').textContent=type
+ function add(label,fn,on){let b=document.createElement('button');b.textContent=label;b.onclick=fn;if(on!==undefined)b.setAttribute('aria-pressed',on);list.append(b)}
+ function note(t){let p=document.createElement('p');p.textContent=t;list.append(p)}
+ if(type==='選擇房間')names.forEach((n,i)=>add(n,()=>select(i),i===current))
+ else if(type==='設備與設定'){
+ note(names[current]+' · 點選切換設備')
+ devices[current].forEach((d,j)=>add(d,()=>{toggle(current,j);menu(type)},active(current,j)))
+ if(current!==2)add('空調',()=>{states[current].ac=!states[current].ac;render();menu(type)},states[current].ac)
+ note('全屋情境')
+ add('全部關燈',()=>{states.forEach(s=>s.light=0);render();menu(type)})
+ add('重設示範',()=>{reset();select(2)})
+ add('查看用電',()=>menu('用電概況'))
+ }else{
+ note(type==='用電概況'?'依每盞燈 10 W、空調 800 W 模擬估算，僅計燈光與空調。':'目前各房間的模擬狀態')
+ states.forEach((s,i)=>note(names[i]+'　'+(type==='用電概況'?Math.round(s.light/10+800*s.ac)+' W':'亮度 '+s.light+'%　空調 '+(s.ac?s.temp+'°C':'關閉'))))
+ }
+ if(!dialog.open)dialog.showModal()
+}
+names.forEach((n,i)=>{
+ const [x,w]=bounds[i]
+ const dot=hit(757+i*33,871,32,32,n,()=>select(i));dot.className='dot';dots.push(dot)
+})
+const prev=()=>select(current-1),next=()=>select(current+1),pick=()=>menu('選擇房間'),more=()=>menu('設備與設定')
+$('#prev').onclick=prev;$('#next').onclick=next;$('#pick').onclick=pick;$('#more').onclick=$('#room button').onclick=more
+hit(671,858,68,58,'上一間',prev);hit(940,858,68,58,'下一間',next)
+const plan=document.createElement('div')
+plan.id='plan'
+plan.role='group'
+plan.ariaLabel='平面圖，點選空間切換房間'
+$('#hero').before(plan)
+const edges=[44,88,146,215,266,308]
+const zones=names.map((name,i)=>{
+ const b=document.createElement('button')
+ b.ariaLabel=b.title=name
+ b.style.left=(edges[i]-30)/292*100+'%'
+ b.style.width=(edges[i+1]-edges[i])/292*100+'%'
+ b.onclick=()=>select(i)
+ plan.append(b)
+ return b
+})
+const caption=document.createElement('output')
+plan.append(caption)
+function updatePlan(){
+ zones.forEach((b,i)=>b.setAttribute('aria-pressed',i===current))
+ caption.textContent=names[current]
+}
+
+;[[350,70,'客廳',()=>select(2)],[510,160,'總覽',()=>menu('全屋總覽')],[690,145,'房間',pick],[840,155,'設備',more],[1000,145,'用電',()=>menu('用電概況')],[1200,60,'狀態',()=>menu('設備狀態')],[1280,70,'設定',more]].forEach(([x,w,t,f])=>hit(x,25,w,59,t,f))
+const range=$('#controls input')
+range.oninput=()=>{states[current].light=+range.value;render()}
+document.querySelectorAll('#controls button').forEach((b,j)=>b.onclick=()=>{
+ const s=states[current]
+ if(j===1)s.ac=!s.ac
+ else{s.temp=Math.max(16,Math.min(30,s.temp+j-1));s.ac=true}
+ render()
+})
+function render(){
+ layout()
+ const s=states[current]
+ $('#room output').textContent=english[current]+' · '+names[current]
+ $('#pick').textContent=names[current]+' ▾'
+ range.value=s.light;$('#percent').textContent=s.light+'%'
+ range.style.background='linear-gradient(90deg,#08dff9,#49ffe4 '+s.light+'%,#345063 '+s.light+'%)'
+ $('#ac').textContent=s.ac?'❄ '+s.temp+'°C':'已關閉'
+ $('#ac').setAttribute('aria-pressed',s.ac)
+ dots.forEach((b,i)=>b.setAttribute('aria-pressed',i===current))
+ icons.forEach(([b,i,j])=>b.setAttribute('aria-pressed',active(i,j)))
+}
+render()
+//]]>
+</script>
+<section class="intro">
+<h1>讓家，更懂<span>你的生活。</span></h1>
+<p>從燈光、空調到每一個生活場景，透過一個智慧介面，輕鬆掌握家的每個角落。</p>
+<a href="#audience">看看是否適合我　↓</a>
+</section>
+<section id="audience">
+<small>──　IS THIS FOR YOU　──</small>
+<h2>你也有這些<span>生活煩惱嗎？</span></h2>
+<p>無論你是忙碌的上班族、照顧家人的父母，或是熱愛科技的玩家，都值得擁有更輕鬆的居家生活。</p>
+<div class="grid">
+<article>
+<header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2M5 3 3 5M19 3l2 2"/></svg>01</header>
+<b>忙碌的上班族</b>
+<h3>出門之後，<br />總是擔心忘了關電器？</h3>
+<p>每天趕著上班，坐上捷運才突然想起，冷氣是不是還開著？客廳的燈關了嗎？明明已經出門，心裡卻還掛念著家裡。</p>
+<aside>希望能隨時確認家中狀態</aside>
+</article>
+<article>
+<header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7M5 9v11h14V9M12 17s-4-2.4-4-5a2 2 0 0 1 4 0 2 2 0 0 1 4 0c0 2.6-4 5-4 5Z"/></svg>02</header>
+<b>重視家人的你</b>
+<h3>想照顧好家人，<br />卻沒辦法時刻陪伴？</h3>
+<p>擔心長輩夜裡起床看不清楚，孩子回家時屋裡一片漆黑。即使人在外面，也希望家人能住得更安心、更舒適。</p>
+<aside>希望家能主動照顧家人</aside>
+</article>
+<article>
+<header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7zM10 6.5h4M6.5 10v4M17.5 10v4M10 17.5h4"/></svg>03</header>
+<b>熱愛科技的玩家</b>
+<h3>智慧設備越買越多，<br />操作卻越來越麻煩？</h3>
+<p>燈泡一個 App、冷氣一個 App，掃地機器人又是另一個 App。每次都要來回切換，原本期待的便利反而成了負擔。</p>
+<aside>希望一個介面就能全部掌控</aside>
+</article>
+</div>
+</section>
+<section class="end">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7M5 9v12h14V9M8.5 13a5 5 0 0 1 7 0M10.5 15.5a2.2 2.2 0 0 1 3 0M12 18h.1"/></svg>
+<h2>把繁瑣交給智慧，<br />把時間留給生活。</h2>
+<p>讓每一次回家，都有剛剛好的燈光、溫度與安心感。</p>
+<a href="#top">回到智慧居家展示　↑</a>
+</section>
+</main>
+<footer>Smart Home Dashboard © <time></time></footer>
+<script>
+//<![CDATA[
+document.querySelector('time').textContent=new Date().getFullYear()
+var panel=document.querySelector('#hero')
+function centerHero(){panel.scrollLeft=(panel.scrollWidth-panel.clientWidth)/2}
+centerHero()
+new ResizeObserver(centerHero).observe(panel)
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+const observer=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
+if(!isIntersecting)return
+target.animate([{opacity:0,translate:'0 28px'},{opacity:1,translate:'0 0'}],{duration:800,delay:innerWidth>=768?target.offsetLeft*.32:0,fill:'backwards'})
+observer.unobserve(target)
+}))
+document.querySelectorAll('article,.end,#audience h2').forEach(el=>observer.observe(el))
+}
+//]]>
+</script>
+</body></html>
+
+
+
+
+
+
+
