@@ -165,7 +165,7 @@ h1{font-size:clamp(23px,7.4vw,42px);letter-spacing:1px}
 @media(min-width:640px){.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}}
 @media(max-width:520px){.contact-link{display:block;width:fit-content;margin:14px auto 0}}
 </style>
-</head><body id="top">
+<style>#sendMessage{background:#78f6ec;color:#032431;font-weight:bold}#confirm button:disabled{opacity:.55;cursor:wait}#feedback{font-size:15px;color:#d0faff}#review{white-space:pre-wrap}</style></head><body id="top">
 <main>
 <div id="hero"><div class="stage" role="group" aria-label="Home Assistant 智慧居家控制面板"></div></div>
 <nav class="mobile-menu" aria-label="智慧家庭選單"><button>總覽</button><button>房間</button><button>設備</button><button>用電</button></nav>
@@ -376,11 +376,11 @@ render()
 </div>
 <label>需求留言<textarea name="message" required="required" rows="4" maxlength="400" placeholder="例如：想讓客廳的燈光和冷氣在回家時自動開啟。"></textarea></label>
 <button type="submit">預覽留言　→</button>
-<p class="note">預覽不會送出或儲存留言。請在 LINE 聊天室按下傳送。</p>
+<p class="note">預覽後按「確認送出」，我們會透過你留下的聯絡方式回覆。</p>
 </form>
 </section>
 <dialog id="qr" aria-label="加入 LINE 好友"><h2>掃描 QR Code 加好友</h2><img alt="LINE 官方帳號 @499ilgpj 加好友 QR Code" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUgAAAFIAQAAAAAab1qeAAABqklEQVR4nO2awRKDMAgF8/8/3Y4J8DATDWmva2dsq9vLikCw7VPdGiSWiBDuDjLDnBXb2PxA60f7Pp2BrFsSY3ovru+SdMi6JT95vXXTxvkZyF8szeEL+Z+l4d2+Q/5hyXjPstdv7Eqs8yfkqyUL3cXrob5DvlnK7ZPpikh9Wm9CvljyLBAFy6LQDkCeWhqJwEPWeqoRwtbBQtYtDb2+a3M7AHlqSbWpx65dCXcOeWgpLUet/CvZhnzIsqWRUe9ZQT+YMwPkzpL3P1oF6EJE6YIsW/LkGsUqlvtqBCDrlpRkPTuoq5rjE7JkyU17W+CpdO4/IQuWvM3XCOVenCDPLKXhiNqqyA9TPYLcW8oRO+Tb3b/qPyF3ljx6vQvQpDSKFOSBpbBtM5O0Sl1VLsi9JS1QU37UKB7yxFLuAFI+iGE85JmlWHOmOz6t9qf1JuTOkqZ4qfDHEHruPyG3lvxj7lv17O7xnySQT5b0zDKm+hGNd/OQdUtqhvQl1TDIU0upJCVyZR7y1ZK7SlP4+Qk9ZN3S7a9NmuhpOQV5Yqm0QWKJCOHuIDN8Ulb8AiiwxiZTUg+ZAAAAAElFTkSuQmCC" /><p>LINE ID　@499ilgpj</p><a href="https://line.me/R/ti/p/%40499ilgpj" target="_blank" rel="noreferrer">開啟 LINE</a><button type="button">關閉</button></dialog>
-<dialog id="confirm" aria-label="確認留言"><h2>確認留言內容</h2><div id="review"></div><p>下一步將把以上資料帶入 LINE，請確認收件帳號為 @499ilgpj，再按傳送。</p><button type="button">返回修改</button><a id="sendLine" target="_blank" rel="noreferrer">開啟 LINE 傳送</a><button type="button" id="copyText">複製留言</button></dialog>
+<dialog id="confirm" aria-label="確認留言"><h2>確認留言內容</h2><div id="review"></div><p id="feedback" role="status" aria-live="polite"></p><button type="button" id="editMessage">返回修改</button><button type="button" id="sendMessage">確認送出</button><button type="button" id="copyText">複製留言</button></dialog>
 <script>
 //<![CDATA[
 const qrBox=$('#qr'),confirmBox=$('#confirm'),form=$('#message')
@@ -398,6 +398,37 @@ $('#friend').onclick=e=>{
 }
 for(const box of [qrBox,confirmBox])box.querySelector('button').onclick=()=>box.close()
 form.oninput=()=>[customer,needs,mail,phone].forEach(f=>f.setCustomValidity(''))
+const sendMessage=$('#sendMessage'),editMessage=$('#editMessage'),feedback=$('#feedback')
+let pendingInquiry=null,sending=false
+confirmBox.addEventListener('cancel',e=>{if(sending)e.preventDefault()})
+sendMessage.onclick=async()=>{
+ if(!pendingInquiry||sending)return
+ sending=true
+ sendMessage.disabled=editMessage.disabled=true
+ feedback.textContent='正在送出留言，請稍候…'
+ const abort=new AbortController()
+ const timeout=setTimeout(()=>abort.abort(),20000)
+ try{
+  const response=await fetch('https://primary-production-fd429fb5.up.railway.app/webhook/contact',{
+   method:'POST',headers:{'Content-Type':'application/json'},credentials:'omit',referrerPolicy:'no-referrer',
+   redirect:'error',signal:abort.signal,body:JSON.stringify(pendingInquiry)
+  })
+  if(!response.ok||(await response.json())?.ok!==true)throw Error('unconfirmed')
+  pendingInquiry=null
+  form.reset()
+  $('#review').textContent='已收到你的留言'
+  feedback.textContent='謝謝你的詢問，我們會盡快與你聯絡。'
+  editMessage.textContent='完成'
+  sendMessage.hidden=$('#copyText').hidden=true
+  editMessage.focus()
+ }catch{
+  feedback.textContent='無法確認是否收到留言。內容已保留，你可以複製留言，改用上方 LINE 官方帳號聯絡我們。'
+ }finally{
+  clearTimeout(timeout)
+  sending=false
+  sendMessage.disabled=editMessage.disabled=false
+ }
+}
 form.onsubmit=e=>{
  e.preventDefault()
  const inquiry=collectInquiry()
@@ -409,7 +440,10 @@ form.onsubmit=e=>{
  if(!form.reportValidity())return
  const content=['智慧家庭需求','姓名：'+inquiry.name,p&&'手機：'+p,m&&'電子郵件：'+m,'需求留言：'+n].filter(Boolean).join('\n')
  $('#review').textContent=content
- $('#sendLine').href='https://line.me/R/oaMessage/%40499ilgpj/?'+encodeURIComponent(content)
+ pendingInquiry=inquiry
+ feedback.textContent='請確認聯絡資料。送出後，店長會透過 LINE 收到你的留言。'
+ editMessage.textContent='返回修改'
+ sendMessage.hidden=$('#copyText').hidden=false
  $('#copyText').textContent='複製留言'
  confirmBox.showModal()
 }
