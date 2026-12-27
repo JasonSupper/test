@@ -380,7 +380,7 @@ render()
 </form>
 </section>
 <dialog id="qr" aria-label="加入 LINE 好友"><h2>掃描 QR Code 加好友</h2><img alt="LINE 官方帳號 @499ilgpj 加好友 QR Code" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUgAAAFIAQAAAAAab1qeAAABqklEQVR4nO2awRKDMAgF8/8/3Y4J8DATDWmva2dsq9vLikCw7VPdGiSWiBDuDjLDnBXb2PxA60f7Pp2BrFsSY3ovru+SdMi6JT95vXXTxvkZyF8szeEL+Z+l4d2+Q/5hyXjPstdv7Eqs8yfkqyUL3cXrob5DvlnK7ZPpikh9Wm9CvljyLBAFy6LQDkCeWhqJwEPWeqoRwtbBQtYtDb2+a3M7AHlqSbWpx65dCXcOeWgpLUet/CvZhnzIsqWRUe9ZQT+YMwPkzpL3P1oF6EJE6YIsW/LkGsUqlvtqBCDrlpRkPTuoq5rjE7JkyU17W+CpdO4/IQuWvM3XCOVenCDPLKXhiNqqyA9TPYLcW8oRO+Tb3b/qPyF3ljx6vQvQpDSKFOSBpbBtM5O0Sl1VLsi9JS1QU37UKB7yxFLuAFI+iGE85JmlWHOmOz6t9qf1JuTOkqZ4qfDHEHruPyG3lvxj7lv17O7xnySQT5b0zDKm+hGNd/OQdUtqhvQl1TDIU0upJCVyZR7y1ZK7SlP4+Qk9ZN3S7a9NmuhpOQV5Yqm0QWKJCOHuIDN8Ulb8AiiwxiZTUg+ZAAAAAElFTkSuQmCC" /><p>LINE ID　@499ilgpj</p><a href="https://line.me/R/ti/p/%40499ilgpj" target="_blank" rel="noreferrer">開啟 LINE</a><button type="button">關閉</button></dialog>
-<dialog id="confirm" aria-label="確認留言"><h2>確認留言內容</h2><div id="review"></div><p id="feedback" role="status" aria-live="polite"></p><button type="button" id="editMessage">返回修改</button><button type="button" id="sendMessage">開啟 LINE 聊天室</button><button type="button" id="copyText">複製留言</button></dialog>
+<dialog id="confirm" aria-label="確認留言"><h2>確認留言內容</h2><div id="review"></div><p id="feedback" role="status" aria-live="polite"></p><button type="button" id="editMessage">返回修改</button><button type="button" id="sendMessage">前往 LINE 傳送諮詢</button></dialog>
 <script>
 //<![CDATA[
 const qrBox=$('#qr'),confirmBox=$('#confirm'),form=$('#message')
@@ -417,10 +417,10 @@ sendMessage.onclick=async()=>{
   const data=await response.json()
   const prefix='https://line.me/R/oaMessage/%40499ilgpj/?'
   if(data?.ok!==true||typeof data.lineUrl!=='string'||!data.lineUrl.startsWith(prefix)||!data.lineUrl.slice(prefix.length))throw Error('invalid')
-  feedback.textContent='請在 LINE 按「傳送」。若沒有開啟，請複製留言後至 @499ilgpj 貼上傳送。'
+  feedback.textContent='請在 LINE 聊天室按「傳送」，完成諮詢。'
   window.location.assign(data.lineUrl)
  }catch{
-  feedback.textContent='無法開啟聊天室。請複製留言後，透過上方 LINE 官方帳號貼上傳送。'
+  feedback.textContent='無法開啟聊天室，請稍後再試，或直接聯繫 LINE 官方帳號 @499ilgpj。'
  }finally{
   clearTimeout(timeout)
   sending=false
@@ -439,16 +439,11 @@ form.onsubmit=e=>{
  const content=['智慧家庭需求','姓名：'+inquiry.name,p&&'手機：'+p,m&&'電子郵件：'+m,'需求留言：'+n].filter(Boolean).join('\n')
  $('#review').textContent=content
  pendingInquiry=inquiry
- feedback.textContent='按下按鈕後，網站將使用以上資料產生 LINE 預填連結。請在 @499ilgpj 聊天室按「傳送」。'
+ feedback.textContent='前往 LINE 後，以上內容會自動填入 @499ilgpj 聊天室。請按「傳送」完成諮詢。'
  editMessage.textContent='返回修改'
- sendMessage.hidden=$('#copyText').hidden=false
- $('#copyText').textContent='複製留言'
  confirmBox.showModal()
 }
-$('#copyText').onclick=async function(){
- try{await navigator.clipboard.writeText($('#review').textContent);this.textContent='已複製'}
- catch{window.getSelection().selectAllChildren($('#review'));this.textContent='請手動複製選取內容'}
-}
+
 //]]>
 </script>
 <section class="end">
