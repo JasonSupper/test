@@ -141,7 +141,31 @@ main:before{display:none}
 h1{font-size:clamp(23px,7.4vw,42px);letter-spacing:1px}
 }
 </style>
-<style>@media(min-width:960px){.demo span{display:block;color:#9beef7;text-shadow:none}}</style></head><body id="top">
+<style>@media(min-width:960px){.demo span{display:block;color:#9beef7;text-shadow:none}}</style><style>
+.contact-link{margin-left:8px}
+#contact{padding:64px 16px;background:radial-gradient(ellipse at 50% 18%,#10354b,transparent 65%),#05121e}
+#contact h2{font-size:clamp(30px,4vw,42px);margin:0 0 8px}
+#contact small{margin-bottom:8px}
+#contact .line-action,#message button{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin:22px 0 10px;padding:13px 24px;font-size:16px;font-weight:700;border-radius:32px;color:#02232a;background:linear-gradient(115deg,#62f1c0,#73fff8);border:none;box-shadow:0 0 24px #47f2ce25}
+.line-action svg{background:none;padding:0;border:none;width:25px;height:25px;margin:0;fill:#013238;filter:none}
+#contact p{font-size:15px}
+#contact .handle{font:15px/2 monospace;letter-spacing:1px;color:#bceaf5}
+#message{margin:34px auto 0;max-width:740px;text-align:left;padding:clamp(20px,4vw,42px);border:1px solid #4e879c80;border-radius:28px;background:linear-gradient(145deg,#102d42,#081b2b);box-shadow:0 15px 50px #020b1655}
+#message h3{font-size:24px;margin:0 0 4px}
+#message p{margin:0;color:#b3cdda;font-size:14px}
+#message label{display:block;margin-top:18px;font-size:15px;color:#e1f4ff}
+#message textarea,#message input{box-sizing:border-box;display:block;margin-top:6px;width:100%;border:1px solid #395c72;background:#051827;color:white;padding:12px 14px;border-radius:12px;font:16px/1.6 inherit;font-family:inherit;font-size:16px;line-height:1.6;cursor:text;resize:vertical}
+#message :is(input,textarea):focus{outline:2px solid #47e3e8}
+#message ::placeholder{color:#809bad}
+#message button{width:100%;background:linear-gradient(110deg,#49dbf7,#80f8ec)}
+#message .note{text-align:center;font-size:13px}
+#review{max-height:40vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;padding:16px;background:#041827;color:#c8f6ff;border-radius:14px}
+#qr img{display:block;width:min(100%,246px);height:auto;margin:auto;border-radius:12px}
+#qr a,#confirm a{margin:12px 4px;padding:10px 18px}
+@media(min-width:640px){.fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}}
+@media(max-width:520px){.contact-link{display:block;width:fit-content;margin:14px auto 0}}
+</style>
+</head><body id="top">
 <main>
 <div id="hero"><div class="stage" role="group" aria-label="Home Assistant 智慧居家控制面板"></div></div>
 <nav class="mobile-menu" aria-label="智慧家庭選單"><button>總覽</button><button>房間</button><button>設備</button><button>用電</button></nav>
@@ -306,7 +330,7 @@ render()
 <section class="intro">
 <h1>讓家，更懂<span>你的生活。</span></h1>
 <p>從燈光、空調到每一個生活場景，透過一個智慧介面，輕鬆掌握家的每個角落。</p>
-<a href="#audience">看看是否適合我　↓</a>
+<a href="#audience">看看是否適合我　↓</a><a class="contact-link" href="#contact">聯繫我們</a>
 </section>
 <section id="audience">
 <small>──　IS THIS FOR YOU　──</small>
@@ -336,6 +360,65 @@ render()
 </article>
 </div>
 </section>
+<section id="contact">
+<small>──　CONTACT US　──</small>
+<h2>聯繫我們</h2>
+<p>想打造智慧家庭？加入 LINE 官方帳號，和我們聊聊你的空間。</p>
+<a class="line-action" id="friend" href="https://line.me/R/ti/p/%40499ilgpj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6 2 1 6 1 11c0 4.3 4 8 9.1 8.7.9.2.8.7.6 1.8-.2 1.1.3 1.2 1.2.7C18 19 23 15.1 23 11 23 6 18 2 12 2Z"/><path d="M7 11h10M12 6v10" stroke="#7fffea" stroke-width="2"/></svg>加入 LINE 好友</a>
+<p class="handle">@499ilgpj</p>
+<form id="message">
+<h3>客戶留言區</h3>
+<p>請填寫姓名與需求，手機號碼和電子郵件至少留一項。</p>
+<label>姓名<input name="name" autocomplete="name" required="required" maxlength="60" placeholder="請輸入姓名或稱呼" /></label>
+<div class="fields">
+<label>手機號碼<input name="phone" type="tel" autocomplete="tel" maxlength="24" placeholder="0912 345 678" /></label>
+<label>電子郵件<input type="email" name="email" autocomplete="email" maxlength="120" placeholder="name@example.com" /></label>
+</div>
+<label>需求留言<textarea name="message" required="required" rows="4" maxlength="400" placeholder="例如：想讓客廳的燈光和冷氣在回家時自動開啟。"></textarea></label>
+<button type="submit">預覽留言　→</button>
+<p class="note">預覽不會送出或儲存留言。請在 LINE 聊天室按下傳送。</p>
+</form>
+</section>
+<dialog id="qr" aria-label="加入 LINE 好友"><h2>掃描 QR Code 加好友</h2><img alt="LINE 官方帳號 @499ilgpj 加好友 QR Code" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUgAAAFIAQAAAAAab1qeAAABqklEQVR4nO2awRKDMAgF8/8/3Y4J8DATDWmva2dsq9vLikCw7VPdGiSWiBDuDjLDnBXb2PxA60f7Pp2BrFsSY3ovru+SdMi6JT95vXXTxvkZyF8szeEL+Z+l4d2+Q/5hyXjPstdv7Eqs8yfkqyUL3cXrob5DvlnK7ZPpikh9Wm9CvljyLBAFy6LQDkCeWhqJwEPWeqoRwtbBQtYtDb2+a3M7AHlqSbWpx65dCXcOeWgpLUet/CvZhnzIsqWRUe9ZQT+YMwPkzpL3P1oF6EJE6YIsW/LkGsUqlvtqBCDrlpRkPTuoq5rjE7JkyU17W+CpdO4/IQuWvM3XCOVenCDPLKXhiNqqyA9TPYLcW8oRO+Tb3b/qPyF3ljx6vQvQpDSKFOSBpbBtM5O0Sl1VLsi9JS1QU37UKB7yxFLuAFI+iGE85JmlWHOmOz6t9qf1JuTOkqZ4qfDHEHruPyG3lvxj7lv17O7xnySQT5b0zDKm+hGNd/OQdUtqhvQl1TDIU0upJCVyZR7y1ZK7SlP4+Qk9ZN3S7a9NmuhpOQV5Yqm0QWKJCOHuIDN8Ulb8AiiwxiZTUg+ZAAAAAElFTkSuQmCC" /><p>LINE ID　@499ilgpj</p><a href="https://line.me/R/ti/p/%40499ilgpj" target="_blank" rel="noreferrer">開啟 LINE</a><button type="button">關閉</button></dialog>
+<dialog id="confirm" aria-label="確認留言"><h2>確認留言內容</h2><div id="review"></div><p>下一步將把以上資料帶入 LINE，請確認收件帳號為 @499ilgpj，再按傳送。</p><button type="button">返回修改</button><a id="sendLine" target="_blank" rel="noreferrer">開啟 LINE 傳送</a><button type="button" id="copyText">複製留言</button></dialog>
+<script>
+//<![CDATA[
+const qrBox=$('#qr'),confirmBox=$('#confirm'),form=$('#message')
+const customer=form.elements.namedItem('name')
+const {message:needs,email:mail,phone}=form.elements
+// Supabase 串接時，只傳以下四欄。由後端驗證會員與對話歸屬，並產生收件時間。
+function collectInquiry(){
+ return {name:customer.value.trim(),phone:phone.value.trim()||null,
+         email:mail.value.trim()||null,message:needs.value.trim()}
+}
+$('#friend').onclick=e=>{
+ if(/Android|iPhone|iPod|Windows Phone|Mobile/i.test(navigator.userAgent))return
+ e.preventDefault()
+ qrBox.showModal()
+}
+for(const box of [qrBox,confirmBox])box.querySelector('button').onclick=()=>box.close()
+form.oninput=()=>[customer,needs,mail,phone].forEach(f=>f.setCustomValidity(''))
+form.onsubmit=e=>{
+ e.preventDefault()
+ const inquiry=collectInquiry()
+ const {message:n,email:m,phone:p}=inquiry
+ if(!inquiry.name)customer.setCustomValidity('請填寫姓名或稱呼')
+ if(!n)needs.setCustomValidity('請填寫你的需求')
+ if(!m&&!p)mail.setCustomValidity('請填寫電子郵件或手機號碼')
+ if(p&&(!/^\+?[0-9 ()-]+$/.test(p)||!/^\d{8,15}$/.test(p.replace(/\D/g,''))))phone.setCustomValidity('請確認手機號碼')
+ if(!form.reportValidity())return
+ const content=['智慧家庭需求','姓名：'+inquiry.name,p&&'手機：'+p,m&&'電子郵件：'+m,'需求留言：'+n].filter(Boolean).join('\n')
+ $('#review').textContent=content
+ $('#sendLine').href='https://line.me/R/oaMessage/%40499ilgpj/?'+encodeURIComponent(content)
+ $('#copyText').textContent='複製留言'
+ confirmBox.showModal()
+}
+$('#copyText').onclick=async function(){
+ try{await navigator.clipboard.writeText($('#review').textContent);this.textContent='已複製'}
+ catch{window.getSelection().selectAllChildren($('#review'));this.textContent='請手動複製選取內容'}
+}
+//]]>
+</script>
 <section class="end">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7M5 9v12h14V9M8.5 13a5 5 0 0 1 7 0M10.5 15.5a2.2 2.2 0 0 1 3 0M12 18h.1"/></svg>
 <h2>把繁瑣交給智慧，<br />把時間留給生活。</h2>
@@ -360,6 +443,7 @@ document.querySelectorAll('article,.end,#audience h2').forEach(el=>observer.obse
 //]]>
 </script>
 </body></html>
+
 
 
 
